@@ -1,0 +1,6 @@
+{
+  "name": "Desa Wisata Pentingsari (Dewi Peri)",
+  "description": "Portal edukasi dan asisten pemandu wisata virtual resmi Desa Wisata Pentingsari, Umbulharjo, Cangkringan, Sleman — mengulas aktivitas alam, budaya, pertanian, edukasi, dan pengalaman live-in lereng Gunung Merapi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
