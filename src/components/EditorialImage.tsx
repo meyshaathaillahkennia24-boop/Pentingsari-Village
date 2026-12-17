@@ -14,7 +14,7 @@ export function EditorialImage({
   alt,
   aspectClass = 'aspect-[4/3]',
   className = '',
-  fallbackTitle = 'Desa Wisata Pentingsari',
+  fallbackTitle = 'Pentingsari Tourism Village',
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 

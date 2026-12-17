@@ -9,11 +9,11 @@ export function Navbar({ onOpenGuide }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { href: '#tentang', label: 'Tentang' },
-    { href: '#aktivitas', label: 'Aktivitas' },
+    { href: '#tentang', label: 'About' },
+    { href: '#aktivitas', label: 'Activities' },
     { href: '#live-in', label: 'Live-In' },
-    { href: '#rencana', label: 'Rencana' },
-    { href: '#kunjungan', label: 'Kunjungan' },
+    { href: '#rencana', label: 'Planner' },
+    { href: '#kunjungan', label: 'Visit Info' },
   ];
 
   const handleMobileNav = () => {
@@ -28,11 +28,11 @@ export function Navbar({ onOpenGuide }: NavbarProps) {
           href="#beranda"
           className="font-serif text-base lg:text-lg font-semibold tracking-tight text-[#1C1917] whitespace-nowrap truncate max-w-[230px] sm:max-w-[360px] lg:max-w-none shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B4332]"
         >
-          Kegiatan Cul.Ex Sekolah Global Mandiri Jakarta
+          Cul.Ex Activities · Sekolah Global Mandiri Jakarta
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-7">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -51,13 +51,13 @@ export function Navbar({ onOpenGuide }: NavbarProps) {
             onClick={onOpenGuide}
             className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1B4332] px-4 py-2 text-sm font-medium text-[#F7F4EE] transition-colors duration-150 hover:bg-[#143325] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
-            Tanya Pemandu
+            Ask the Guide
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#DDD6C7] text-[#1C1917] md:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
@@ -68,7 +68,7 @@ export function Navbar({ onOpenGuide }: NavbarProps) {
 
       {mobileOpen && (
         <div className="border-t border-[#DDD6C7] bg-[#F7F4EE] px-6 py-4 md:hidden">
-          <nav aria-label="Navigasi Seluler" className="flex flex-col gap-2">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -87,7 +87,7 @@ export function Navbar({ onOpenGuide }: NavbarProps) {
               }}
               className="mt-2 min-h-[44px] w-full rounded-md bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-[#F7F4EE] cursor-pointer"
             >
-              Tanya Pemandu Virtual
+              Ask Virtual Guide
             </button>
           </nav>
         </div>

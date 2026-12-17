@@ -34,7 +34,7 @@ export default function App() {
   const handleAskAboutActivity = (activity: ActivityItem) => {
     setExternalPrompt({
       id: Date.now(),
-      text: `Boleh jelaskan lebih detail tentang kegiatan "${activity.title}" di Desa Wisata Pentingsari? Apa saja yang akan kami lakukan dan cocok untuk siapa saja?`,
+      text: `Could you tell me more about the "${activity.title}" activity at Pentingsari Tourism Village? What will participants do, and who is it best suited for?`,
     });
     scrollToElement('pemandu-virtual');
   };

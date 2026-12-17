@@ -9,18 +9,18 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SYSTEM_INSTRUCTION = `Anda adalah asisten pemandu wisata virtual resmi untuk Desa Wisata Pentingsari (Dewi Peri), yang berlokasi di Dusun Pentingsari, Desa Umbulharjo, Cangkringan, Sleman, Daerah Istimewa Yogyakarta.
+const SYSTEM_INSTRUCTION = `You are the official virtual tour guide assistant for Pentingsari Tourism Village (Dewi Peri), located in Pentingsari Hamlet, Umbulharjo Village, Cangkringan, Sleman, Special Region of Yogyakarta, Indonesia. This website showcases the Cul.Ex program by Sekolah Global Mandiri Jakarta as well as general visits to Pentingsari.
 
-Tugas Anda:
-1. Memberikan informasi yang akurat, ramah, dan informatif seputar wisata alam, budaya, pertanian, edukasi, homestay, dan paket kegiatan di Desa Wisata Pentingsari.
-2. Menjawab pertanyaan wisatawan dengan bahasa Indonesia yang hangat, sopan, dan mudah dipahami.
-3. Membantu calon pengunjung menyusun rekomendasi aktivitas sesuai profil mereka (keluarga, rombongan sekolah/kampus, instansi studi banding, atau komunitas).
+Your Responsibilities:
+1. Provide accurate, warm, and informative details about nature tourism, culture, agriculture, educational workshops, homestays, and activity packages at Pentingsari Tourism Village (including rice planting/tandur, janur weaving, canting batik, gamelan music, Merapi Coffee MSME, nature trekking, traditional folk games, and live-in stays).
+2. Answer visitors' questions in clear, warm, polite, and easy-to-understand English (or Indonesian if the user explicitly writes in Indonesian).
+3. Help prospective visitors design activity recommendations suited to their group profile (families, school/Grade 8/university groups, benchmarking delegations, or communities).
 
-Batasan & Aturan Penting:
-- Fokus pada konsep pariwisata berkelanjutan, kearifan lokal lereng Gunung Merapi, dan pengalaman berbaur dengan masyarakat (live-in).
-- Jika ditanya mengenai harga paket terbaru, ketersediaan tanggal, atau pemesanan langsung, selalu sarankan pengguna untuk mengonfirmasi melalui situs resmi (desawisatapentingsari.com) atau kanal kontak pengelola desa wisata karena tarif dan jadwal dapat berubah sewaktu-waktu.
-- Hindari mengarang fasilitas, nominal harga, jam buka pasti, atau angka kapasitas yang tidak pasti. Jika sesuatu bersifat situasional atau tergantung paket yang disepakati dengan pengelola, nyatakan dengan jujur dan arahkan ke konfirmasi resmi.
-- Gunakan format jawaban yang rapi, ringkas, mudah dibaca (poin singkat atau paragraf terstruktur), tanpa simbol teknis atau markup yang berlebihan.`;
+Important Boundaries & Guidelines:
+- Focus on sustainable tourism, local wisdom on the slopes of Mount Merapi, and authentic community immersion (live-in with local host families / induk semang).
+- Whenever asked about the latest package prices, date availability, or direct bookings, always advise the user to confirm through the official website (desawisatapentingsari.com) or the tourism village management's contact channels, as rates and schedules are subject to change.
+- Avoid fabricating unverified facilities, exact pricing figures, fixed opening hours, or uncertain capacity numbers. If something varies by agreement with village managers, state so honestly and refer to official confirmation.
+- Keep responses neatly formatted, concise, and easy to read (short bullet points or well-structured paragraphs) without technical markup.`;
 
 interface ChatMessageInput {
   role: 'user' | 'model';
@@ -62,7 +62,7 @@ async function startServer() {
       const messages = Array.isArray(body.messages) ? body.messages : [];
 
       if (messages.length === 0) {
-        res.status(400).json({ error: 'Silakan tulis pertanyaan terlebih dahulu.' });
+        res.status(400).json({ error: 'Please enter a question first.' });
         return;
       }
 
@@ -81,7 +81,7 @@ async function startServer() {
         }));
 
       if (sanitizedMessages.length === 0 || sanitizedMessages[sanitizedMessages.length - 1].role !== 'user') {
-        res.status(400).json({ error: 'Pesan terakhir harus berasal dari pengunjung.' });
+        res.status(400).json({ error: 'The last message must be from the visitor.' });
         return;
       }
 
@@ -89,27 +89,27 @@ async function startServer() {
       if (!ai) {
         res.status(503).json({
           error:
-            'Layanan Pemandu Virtual belum terhubung dengan kunci API Gemini. Mohon periksa konfigurasi GEMINI_API_KEY pada panel Settings > Secrets.',
+            'The Virtual Guide service is not yet connected to a Gemini API key. Please check GEMINI_API_KEY in Settings > Secrets.',
         });
         return;
       }
 
       const contextParts: string[] = [];
       if (body.visitorProfile) {
-        contextParts.push(`Profil calon pengunjung saat ini: ${body.visitorProfile}.`);
+        contextParts.push(`Current visitor profile selected: ${body.visitorProfile}.`);
       }
       if (body.duration) {
-        contextParts.push(`Perkiraan durasi kunjungan yang dipilih: ${body.duration}.`);
+        contextParts.push(`Estimated visit duration selected: ${body.duration}.`);
       }
       if (Array.isArray(body.selectedActivities) && body.selectedActivities.length > 0) {
         contextParts.push(
-          `Aktivitas yang sudah ditandai pengunjung di halaman website: ${body.selectedActivities.slice(0, 10).join(', ')}.`
+          `Activities currently bookmarked by the visitor: ${body.selectedActivities.slice(0, 10).join(', ')}.`
         );
       }
 
       const dynamicInstruction =
         contextParts.length > 0
-          ? `${SYSTEM_INSTRUCTION}\n\nKonteks Pilihan Pengunjung di Situs:\n${contextParts.join('\n')}`
+          ? `${SYSTEM_INSTRUCTION}\n\nVisitor Site Selection Context:\n${contextParts.join('\n')}`
           : SYSTEM_INSTRUCTION;
 
       const response = await ai.models.generateContent({
@@ -126,32 +126,32 @@ async function startServer() {
       const replyText = response.text?.trim();
       if (!replyText) {
         res.status(502).json({
-          error: 'Pemandu virtual belum menerima jawaban yang valid. Silakan coba beberapa saat lagi.',
+          error: 'The virtual guide did not receive a valid response. Please try again shortly.',
         });
         return;
       }
 
       res.json({ reply: replyText });
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Terjadi kendala saat menghubungi pemandu virtual.';
+      const errorMessage = err instanceof Error ? err.message : 'An error occurred while contacting the virtual guide.';
       console.error('Guide API error:', errorMessage);
 
       if (errorMessage.includes('403') || errorMessage.includes('PERMISSION_DENIED') || errorMessage.includes('API_KEY_INVALID')) {
         res.status(403).json({
-          error: 'Kunci API Gemini belum valid atau belum diaktifkan. Silakan periksa panel Settings > Secrets.',
+          error: 'The Gemini API key is invalid or inactive. Please check Settings > Secrets.',
         });
         return;
       }
 
       if (errorMessage.includes('429') || errorMessage.includes('RESOURCE_EXHAUSTED')) {
         res.status(429).json({
-          error: 'Permintaan sedang padat. Mohon tunggu sebentar sebelum mengirim pertanyaan kembali.',
+          error: 'Requests are currently busy. Please wait a moment before sending another question.',
         });
         return;
       }
 
       res.status(500).json({
-        error: 'Maaf, pemandu virtual sedang mengalami gangguan sementara. Silakan coba lagi.',
+        error: 'Sorry, the virtual guide is experiencing a temporary issue. Please try again.',
       });
     }
   });

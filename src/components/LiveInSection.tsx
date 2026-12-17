@@ -14,7 +14,7 @@ export function LiveInSection() {
                   src={HOMESTAY_MEDIA.image}
                   alt={HOMESTAY_MEDIA.alt}
                   aspectClass="aspect-[4/3]"
-                  fallbackTitle="Homestay Warga Desa Pentingsari"
+                  fallbackTitle="Pentingsari Villager Homestay"
                 />
               </div>
               <figcaption className="mt-2.5 font-serif text-xs italic text-[#57534E]">
@@ -24,7 +24,7 @@ export function LiveInSection() {
 
             <blockquote className="mt-8 border-y border-[#DDD6C7] py-6">
               <p className="font-serif text-xl italic leading-relaxed text-[#1C1917]">
-                “Di Pentingsari, rumah warga adalah ruang belajar bersama—tempat tamu pulang membawa cerita kekeluargaan dan rasa hormat pada alam.”
+                “In Pentingsari, local homes become shared classrooms—where guests leave with lasting family warmth and deeper respect for nature.”
               </p>
             </blockquote>
           </div>
@@ -32,17 +32,17 @@ export function LiveInSection() {
           {/* Right Column: Live-In Narrative & Definition List */}
           <div className="lg:col-span-6">
             <p className="text-xs font-medium tracking-wider text-[#8C4A27]">
-              03. Pengalaman Live-In & Homestay
+              03. Live-In &amp; Homestay Experience
             </p>
             <h2
               className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Tinggal Bersama Warga, Mengikuti Ritme Desa.
+              Living With Locals, Embracing Village Rhythm.
             </h2>
 
             <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#44403C]">
-              Salah satu momen paling berkesan saat berkunjung ke Desa Wisata Pentingsari—terutama bagi rombongan pelajar seperti angkatan kelas 8 SMP maupun mahasiswa—adalah program <em>live-in</em>. Peserta dibagi menjadi kelompok kecil untuk menginap langsung di rumah-rumah warga (induk semang), mengobrol di beranda tanpa sibuk dengan gawai, makan masakan rumahan hangat, hingga merasakan kehangatan keluarga desa sebelum berpamitan pulang.
+              One of the most memorable highlights of visiting Pentingsari Tourism Village—especially for school batches such as Grade 8 Cul.Ex trips and university groups—is the <em>live-in</em> program. Participants are placed in small groups to stay directly inside resident homes (<em>induk semang</em>), chatting on the veranda away from screens, sharing warm home-cooked meals, and experiencing genuine village hospitality before saying farewell.
             </p>
 
             <dl className="mt-8 divide-y divide-[#DDD6C7] border-y border-[#DDD6C7]">

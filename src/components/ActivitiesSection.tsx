@@ -14,11 +14,11 @@ interface ActivitiesSectionProps {
 }
 
 const CATEGORIES: ActivityCategory[] = [
-  'Semua',
-  'Alam & Lingkungan',
-  'Budaya & Tradisi',
-  'Pertanian & Kuliner',
-  'Edukasi & Outbound',
+  'All',
+  'Nature & Environment',
+  'Culture & Tradition',
+  'Agriculture & Culinary',
+  'Education & Outbound',
 ];
 
 export function ActivitiesSection({
@@ -26,10 +26,10 @@ export function ActivitiesSection({
   onToggleActivity,
   onAskAboutActivity,
 }: ActivitiesSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<ActivityCategory>('Semua');
+  const [activeCategory, setActiveCategory] = useState<ActivityCategory>('All');
 
   const filteredActivities =
-    activeCategory === 'Semua'
+    activeCategory === 'All'
       ? ACTIVITIES
       : ACTIVITIES.filter((item) => item.category === activeCategory);
 
@@ -39,28 +39,28 @@ export function ActivitiesSection({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wider text-[#8C4A27]">
-              02. Ragam Kegiatan Pengunjung
+              02. Visitor Activities
             </p>
             <h2
               className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Apa yang Kita Lakukan di Desa Pentingsari?
+              What Do We Do at Pentingsari Village?
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#44403C]">
-              Pilih kategori di bawah ini untuk melihat aktivitas wisata alam, budaya, pertanian, hingga edukasi. Anda juga dapat menandai kegiatan untuk dimasukkan ke rencana kunjungan pribadi.
+              Select a category below to explore nature, cultural, agricultural, and educational activities. You can also bookmark activities to include them in your personal visit plan.
             </p>
           </div>
 
           <p className="text-xs font-mono tabular-nums text-[#57534E] shrink-0">
-            Menampilkan {filteredActivities.length} dari {ACTIVITIES.length} kegiatan
+            Showing {filteredActivities.length} of {ACTIVITIES.length} activities
           </p>
         </div>
 
         {/* Interactive Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter kategori aktivitas"
+          aria-label="Filter activity categories"
           className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#DDD6C7] pb-6"
         >
           {CATEGORIES.map((category) => {
@@ -118,7 +118,7 @@ export function ActivitiesSection({
                     </h3>
 
                     <p className="mt-1 text-xs text-[#57534E]">
-                      Cocok untuk: {item.audience}
+                      Best suited for: {item.audience}
                     </p>
 
                     <p className="mt-3 text-sm leading-relaxed text-[#44403C]">
@@ -150,12 +150,12 @@ export function ActivitiesSection({
                     {isSelected ? (
                       <>
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Masuk Rencana</span>
+                        <span>In Your Plan</span>
                       </>
                     ) : (
                       <>
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Tambah ke Rencana</span>
+                        <span>Add to Plan</span>
                       </>
                     )}
                   </button>
@@ -166,7 +166,7 @@ export function ActivitiesSection({
                     className="inline-flex min-h-[40px] items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#1B4332] underline-offset-4 hover:underline whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
                   >
                     <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Tanya Pemandu</span>
+                    <span>Ask Guide</span>
                   </button>
                 </div>
               </article>

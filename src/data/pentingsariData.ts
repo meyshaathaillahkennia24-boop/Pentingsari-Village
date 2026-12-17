@@ -1,9 +1,9 @@
 export type ActivityCategory =
-  | 'Semua'
-  | 'Alam & Lingkungan'
-  | 'Budaya & Tradisi'
-  | 'Pertanian & Kuliner'
-  | 'Edukasi & Outbound';
+  | 'All'
+  | 'Nature & Environment'
+  | 'Culture & Tradition'
+  | 'Agriculture & Culinary'
+  | 'Education & Outbound';
 
 export type VisitorProfileId = 'keluarga' | 'sekolah' | 'studi_banding' | 'komunitas';
 export type VisitDurationId = 'setengah_hari' | 'sehari_penuh' | 'live_in_2h1m';
@@ -11,7 +11,7 @@ export type VisitDurationId = 'setengah_hari' | 'sehari_penuh' | 'live_in_2h1m';
 export interface ActivityItem {
   id: string;
   title: string;
-  category: Exclude<ActivityCategory, 'Semua'>;
+  category: Exclude<ActivityCategory, 'All'>;
   durationHint: string;
   audience: string;
   summary: string;
@@ -34,111 +34,111 @@ export interface ProfilePreset {
 
 export const HERO_MEDIA = {
   image: '/src/assets/images/hero_pentingsari_merapi_1795415968232.jpg',
-  alt: 'Pemandangan pagi Desa Wisata Pentingsari dengan rumah joglo tradisional, sawah terasering hijau, dan siluet Gunung Merapi di latar belakang',
-  caption: 'Fig. 1 — Lanskap Dusun Pentingsari di lereng selatan Gunung Merapi, Desa Umbulharjo, Cangkringan, Sleman.',
+  alt: 'Morning view of Pentingsari Tourism Village featuring traditional Javanese joglo houses, lush green rice terraces, and Mount Merapi in the background',
+  caption: 'Fig. 1 — Landscape of Pentingsari Hamlet on the southern slopes of Mount Merapi, Umbulharjo, Cangkringan, Sleman.',
 };
 
 export const HOMESTAY_MEDIA = {
   image: '/src/assets/images/homestay_pendopo_village_1795415968591.jpg',
-  alt: 'Rumah homestay warga dengan arsitektur Jawa tradisional, beranda kayu, dan kebun tropis asri di Desa Wisata Pentingsari',
-  caption: 'Fig. 6 — Suasana homestay warga yang dikelilingi pekarangan hijau untuk pengalaman tinggal bersama (live-in).',
+  alt: 'Local villager homestay featuring traditional Javanese architecture, wooden veranda, and lush green courtyard in Pentingsari Tourism Village',
+  caption: 'Fig. 6 — A welcoming villager homestay surrounded by tropical gardens for an authentic live-in stay.',
 };
 
 export const ACTIVITIES: ActivityItem[] = [
   {
     id: 'bajak-sawah',
-    title: 'Bajak Sawah & Tanam Padi Tradisional',
-    category: 'Pertanian & Kuliner',
-    durationHint: '± 1,5 – 2 Jam',
-    audience: 'Keluarga, Sekolah, Komunitas',
+    title: 'Traditional Rice Plowing & Planting (Tandur)',
+    category: 'Agriculture & Culinary',
+    durationHint: '± 1.5 – 2 Hours',
+    audience: 'Students (Grade 8), Families, Communities',
     summary:
-      'Turun langsung ke petak sawah terasering lereng Merapi bersama petani dusun untuk belajar mengolah lahan basah dan menanam bibit padi (tandur).',
+      'Step barefoot into the terraced rice paddies on the slopes of Mount Merapi alongside local farmers to learn how fields are plowed and how rice seedlings are planted by hand (tandur).',
     whatYouDo: [
-      'Mengenakan caping bambu dan mengenal cara kerja membajak sawah tradisional.',
-      'Mempraktikkan teknik menanam padi mundur (tandur) secara bergotong-royong.',
-      'Memahami sistem irigasi subak/pedesaan serta ketahanan pangan warga lereng Merapi.',
+      'Wear traditional woven bamboo hats (caping) and learn how village farmers prepare wet paddy soil.',
+      'Practice planting young rice seedlings backwards in neat rows (tandur) together as a team.',
+      'Understand rural irrigation systems and the food resilience of Mount Merapi farming communities.',
     ],
     image: '/assets/aistudio/SYI00022_8ca05998.jpeg',
-    imageCaption: 'Fig. 2 — Peserta rombongan pelajar turun langsung ke lumpur sawah menanam bibit padi (tandur) di Pentingsari.',
+    imageCaption: 'Fig. 2 — Students stepping straight into the muddy paddies to plant rice seedlings (tandur) at Pentingsari.',
     featured: true,
   },
   {
     id: 'membatik-janur',
-    title: 'Kreasi Anyaman Janur & Membatik Canting',
-    category: 'Budaya & Tradisi',
-    durationHint: '± 1,5 – 2 Jam',
-    audience: 'Pelajar (Kelas 8), Keluarga, Umum',
+    title: 'Janur Weaving Craft & Canting Batik Workshop',
+    category: 'Culture & Tradition',
+    durationHint: '± 1.5 – 2 Hours',
+    audience: 'Students (Grade 8), Families, General Visitors',
     summary:
-      'Duduk lesehan di pendopo bersama satu angkatan untuk belajar merangkai janur kelapa menjadi bentuk unik—seperti belalang, ulat zigzag, atau keris—serta mengenal teknik membatik canting.',
+      'Sit together on woven mats inside the village pavilion (pendopo) with your whole batch to weave young coconut leaves (janur) into grasshoppers, zigzags, or traditional shapes, alongside trying wax-resist batik.',
     whatYouDo: [
-      'Merangkai daun janur segar bersama pemandu lokal menjadi kerajinan belalang, keris, atau hiasan anyaman.',
-      'Seru-seruan membandingkan hasil karya bersama teman sekelompok di pendopo desa pada sesi sore atau malam.',
-      'Mencoba teknik dasar mencanting malam di atas kain batik kecil sebagai kenang-kenangan pulang.',
+      'Weave fresh coconut leaves (janur) with local artisans into intricate grasshoppers, decorative shapes, and traditional crafts.',
+      'Bond with friends during lively afternoon or evening pavilion sessions comparing each group’s creations.',
+      'Try drawing traditional motifs with hot beeswax and a brass canting tool onto a small piece of cotton cloth to bring home.',
     ],
     image: '/assets/aistudio/IMG_7488_c5c9d557.jpeg',
-    imageCaption: 'Fig. 3 — Peserta rombongan pelajar memamerkan hasil kreasi anyaman janur di pendopo Desa Wisata Pentingsari.',
+    imageCaption: 'Fig. 3 — Student participants showcasing their hand-woven janur creations in the Pentingsari village pavilion.',
     featured: true,
   },
   {
     id: 'gamelan-tari',
-    title: 'Karawitan Gamelan & Tari Tradisional',
-    category: 'Budaya & Tradisi',
-    durationHint: '± 1,5 Jam',
-    audience: 'Sekolah, Kampus, Keluarga, Studi Banding',
+    title: 'Javanese Gamelan Music & Traditional Dance',
+    category: 'Culture & Tradition',
+    durationHint: '± 1.5 Hours',
+    audience: 'Schools, Universities, Families, Benchmarking',
     summary:
-      'Belajar menabuh perangkat gamelan Jawa laras pelog/slendro serta mengenal gerak dasar tari tradisional bersama sanggar seni warga.',
+      'Learn to play bronze Javanese gamelan instruments in traditional pelog/slendro scales and explore folk dance movements guided by village art instructors.',
     whatYouDo: [
-      'Pengenalan instrumen gamelan seperti saron, bonang, kenong, kendang, dan gong.',
-      'Berlatih memainkan gending sederhana secara harmonis sebagai latihan kekompakan tim.',
-      'Menyaksikan atau ikut mencoba gerak tari rakyat dan kesenian tradisional dusun.',
+      'Get introduced to gamelan instruments including saron, bonang, kenong, kendang, and gong.',
+      'Practice playing a simple traditional piece together in harmony as a collaborative group exercise.',
+      'Watch or join traditional Javanese folk dances preserved by the local art studio.',
     ],
     image: '/assets/aistudio/IMG_7497_5602e1c8.png',
-    imageCaption: 'Fig. 4 — Rombongan pelajar berlatih menabuh perangkat gamelan Jawa bersama pendamping seni di Desa Wisata Pentingsari.',
+    imageCaption: 'Fig. 4 — Student participants learning to play Javanese gamelan instruments with local mentors at Pentingsari.',
     featured: true,
   },
   {
     id: 'jelajah-alam',
-    title: 'Tracking Alam, Sungai Kuning & Situs Lokal',
-    category: 'Alam & Lingkungan',
-    durationHint: '± 1,5 – 2 Jam',
-    audience: 'Keluarga, Komunitas, Sekolah',
+    title: 'Nature Trekking, Kuning River & Local Heritage Sites',
+    category: 'Nature & Environment',
+    durationHint: '± 1.5 – 2 Hours',
+    audience: 'Families, Communities, Schools',
     summary:
-      'Menyusuri jalur hijau pedesaan di tepian Sungai Kuning dan Lembah Kali Kuning untuk mengenal ekologi lereng Merapi serta situs bersejarah desa.',
+      'Walk along shaded village trails beside the Kuning River and Kuning Valley to discover Mount Merapi’s ecology, volcanic soil, and historical community landmarks.',
     whatYouDo: [
-      'Berjalan kaki melintasi jembatan bambu, kebun rakyat, dan jalur setapak yang teduh.',
-      'Mengunjungi titik alam dan budaya setempat seperti kawasan Pancuran Suci atau Goa Ledok.',
-      'Mendengarkan cerita pemandu lokal mengenai konservasi air, tanah vulkanik, dan sejarah dusun.',
+      'Hike across bamboo bridges, villager gardens, and tranquil green footpaths.',
+      'Visit natural and cultural spots around the hamlet such as Pancuran Suci and Goa Ledok.',
+      'Hear local stories about spring water conservation, volcanic fertility, and village history.',
     ],
   },
   {
     id: 'kopi-kuliner',
-    title: 'UMKM Kopi Merapi, Pengolahan Tradisional & Kuliner Desa',
-    category: 'Pertanian & Kuliner',
-    durationHint: '± 1 – 1,5 Jam',
-    audience: 'Pelajar (Kelas 8), Komunitas, Keluarga, Studi Banding',
+    title: 'Merapi Coffee MSME, Traditional Roasting & Village Culinary',
+    category: 'Agriculture & Culinary',
+    durationHint: '± 1 – 1.5 Hours',
+    audience: 'Students (Grade 8), Communities, Families, Benchmarking',
     summary:
-      'Mengunjungi sentra UMKM kopi warga yang memiliki ruang produksi, lab kopi, dan ruang display untuk melihat bagaimana biji kopi lereng Merapi diolah hingga menjadi produk bernilai ekonomi bagi masyarakat.',
+      'Visit a community-run coffee MSME featuring a production room, coffee lab, and product display to see how Mount Merapi coffee beans are processed into sustainable local livelihoods.',
     whatYouDo: [
-      'Meninjau langsung area Ruang Produksi, Lab. Kopi, dan Display Kopi milik UMKM lokal di Dusun Pentingsari.',
-      'Mempelajari proses pemilihan biji kopi, penyangraian tradisional, hingga pengemasan produk kopi khas lereng Merapi.',
-      'Mengenal olahan pangan rakyat lainnya seperti tempe dan jamu tradisional yang menopang ekonomi berkelanjutan warga.',
+      'Tour the Production Room (Ruang Produksi), Coffee Lab (Lab. Kopi), and Coffee Display owned by local MSME artisans in Pentingsari.',
+      'Learn how local beans are sorted, traditionally roasted, and packaged as signature Merapi coffee products.',
+      'Explore other household food crafts such as leaf-wrapped tempeh fermentation and traditional herbal drinks (jamu).',
     ],
     image: '/assets/aistudio/IMG_7496_1335999c.png',
-    imageCaption: 'Fig. 5 — Kunjungan pelajar ke sentra UMKM Kopi Merapi (Ruang Produksi, Lab. Kopi, dan Display Kopi) di Desa Wisata Pentingsari.',
+    imageCaption: 'Fig. 5 — Students visiting the Merapi Coffee MSME center (Production Room, Coffee Lab, and Display Room) in Pentingsari.',
     featured: true,
   },
   {
     id: 'outbound-studi-banding',
-    title: 'Permainan Tradisional & Studi Tata Kelola Dewi Peri',
-    category: 'Edukasi & Outbound',
-    durationHint: '± 2 – 3 Jam',
-    audience: 'Sekolah, Kampus, Instansi Studi Banding',
+    title: 'Traditional Folk Games & Dewi Peri Governance Study',
+    category: 'Education & Outbound',
+    durationHint: '± 2 – 3 Hours',
+    audience: 'Schools, Universities, Benchmarking Delegations',
     summary:
-      'Menggabungkan aktivitas luar ruang berbasis permainan rakyat (egrang, gobak sodor, bakiak) atau sesi diskusi tata kelola pariwisata berkelanjutan bersama pengelola.',
+      'Combine outdoor team-building built around classic Indonesian folk games (stilts, wooden clogs, tag) or interactive discussions on sustainable community tourism governance.',
     whatYouDo: [
-      'Outbound edukatif di alam terbuka untuk melatih kerja sama melalui permainan tradisional Jawa.',
-      'Sesi paparan dan diskusi interaktif bagi instansi atau kampus seputar manajemen Desa Wisata Pentingsari.',
-      'Berbagi praktik baik pemberdayaan masyarakat, pengelolaan homestay warga, dan pelestarian lingkungan.',
+      'Participate in outdoor traditional games such as egrang (bamboo stilts), bakiak (team clogs), and gobak sodor.',
+      'Join interactive briefings for schools or institutions on how Pentingsari Tourism Village (Dewi Peri) is managed.',
+      'Exchange insights on community empowerment, villager homestay standards, and environmental conservation.',
     ],
   },
 ];
@@ -146,132 +146,132 @@ export const ACTIVITIES: ActivityItem[] = [
 export const VISITOR_PROFILES: ProfilePreset[] = [
   {
     id: 'keluarga',
-    label: 'Keluarga',
-    shortDesc: 'Ritme santai, ramah anak, dan dekat dengan alam serta tradisi.',
+    label: 'Families',
+    shortDesc: 'Relaxed pace, kid-friendly, and closely connected to nature and local traditions.',
     recommendedFocus:
-      'Kombinasi pengenalan alam yang ringan, kegiatan membatik atau membuat kerajinan, serta mencicipi kuliner desa bersama keluarga.',
+      'A gentle mix of nature walks, hands-on batik or janur crafting, and sampling home-cooked village dishes together.',
     itineraries: {
       setengah_hari: {
-        title: 'Kunjungan Pagi / Sore Santai Keluarga',
+        title: 'Relaxed Half-Day Family Visit',
         flow: [
-          { timeLabel: 'Tahap 1', activity: 'Penyambutan & Pengenalan Dusun', detail: 'Minuman sambutan hangat di pendopo dan pengenalan singkat kehidupan warga lereng Merapi.' },
-          { timeLabel: 'Tahap 2', activity: 'Workshop Membatik atau Janur', detail: 'Aktivitas kreatif santai yang dapat diikuti anak-anak dan orang tua bersama perajin lokal.' },
-          { timeLabel: 'Tahap 3', activity: 'Jalan Pagi Menyusuri Kebun & Sawah', detail: 'Tracking ringan melihat tanaman pekarangan, kopi, dan panorama hijau pedesaan.' },
+          { timeLabel: 'Step 1', activity: 'Welcome & Village Introduction', detail: 'Warm welcome drink at the pavilion and an introduction to daily life on the slopes of Mount Merapi.' },
+          { timeLabel: 'Step 2', activity: 'Batik or Janur Craft Workshop', detail: 'Creative hands-on crafting enjoyable for both children and parents with local artisans.' },
+          { timeLabel: 'Step 3', activity: 'Morning Walk Through Gardens & Paddies', detail: 'Light walk exploring home gardens, coffee plants, and green rural scenery.' },
         ],
       },
       sehari_penuh: {
-        title: 'Eksplorasi Sehari Penuh Bersama Keluarga',
+        title: 'Full-Day Family Exploration',
         flow: [
-          { timeLabel: 'Pagi', activity: 'Tracking Alam & Belajar Tandur Padi', detail: 'Berjalan menyusuri jalur hijau dusun dan mencoba menanam padi bersama petani.' },
-          { timeLabel: 'Siang', activity: 'Santap Hidangan Dapur Desa', detail: 'Menikmati masakan tradisional Jawa yang diolah dengan bahan segar dari lingkungan sekitar.' },
-          { timeLabel: 'Sore', activity: 'Membatik Canting & Gamelan Ringan', detail: 'Mengenal seni tradisi Jawa sebelum menutup kunjungan dengan seduhan kopi atau jamu desa.' },
+          { timeLabel: 'Morning', activity: 'Nature Trekking & Rice Planting', detail: 'Stroll along green village paths and try planting rice seedlings alongside local farmers.' },
+          { timeLabel: 'Midday', activity: 'Traditional Village Lunch', detail: 'Enjoy authentic Javanese home-style dishes prepared from fresh local ingredients.' },
+          { timeLabel: 'Afternoon', activity: 'Canting Batik & Light Gamelan', detail: 'Experience Javanese crafts and music before winding down with village coffee or herbal jamu.' },
         ],
       },
       live_in_2h1m: {
-        title: 'Pengalaman Live-In Keluarga (2 Hari 1 Malam)',
+        title: 'Family Live-In Experience (2 Days 1 Night)',
         flow: [
-          { timeLabel: 'Hari 1', activity: 'Berbaur di Homestay, Membatik & Karawitan', detail: 'Check-in ke rumah induk semang, belajar membatik, dan menikmati suasana malam desa yang tenang.' },
-          { timeLabel: 'Malam', activity: 'Ramah Tamah & Kesenian Rakyat', detail: 'Mengobrol bersama keluarga tuan rumah dan menikmati sajian malam atau pentas seni warga.' },
-          { timeLabel: 'Hari 2', activity: 'Jalan Pagi, Bajak Sawah & Pengolahan Kopi', detail: 'Sarapan tradisional, turun ke sawah, dan melihat proses sangrai kopi lereng Merapi sebelum pulang.' },
+          { timeLabel: 'Day 1', activity: 'Homestay Check-In, Batik & Gamelan', detail: 'Settle into a host family home, try batik making, and enjoy a peaceful village evening.' },
+          { timeLabel: 'Evening', activity: 'Host Family Gathering & Folk Arts', detail: 'Share conversations with your hosts and experience local evening warmth.' },
+          { timeLabel: 'Day 2', activity: 'Morning Walk, Rice Field & Coffee Roasting', detail: 'Traditional breakfast, step into the rice paddies, and see Merapi coffee roasting before departure.' },
         ],
       },
     },
   },
   {
     id: 'sekolah',
-    label: 'Sekolah & Kampus',
-    shortDesc: 'Relatable untuk live-in angkatan kelas 8 SMP hingga mahasiswa: menginap di rumah induk semang, kreasi janur, main lumpur di sawah, dan outbound.',
+    label: 'Schools & Campuses',
+    shortDesc: 'Relatable for Grade 8 Cul.Ex trips and student batches: staying with host families, janur weaving, muddy rice planting, and outbound games.',
     recommendedFocus:
-      'Pengalaman nyata keluar dari zona nyaman: tidur di rumah warga bersama teman sekelompok, kreasi janur di pendopo, tanam padi di sawah, hingga melatih kekompakan satu angkatan.',
+      'Stepping outside daily routines together: living with villager host families in small groups, evening janur crafting in the pavilion, planting rice in the paddies, and building batch unity.',
     itineraries: {
       setengah_hari: {
-        title: 'Kunjungan Edukasi Lapangan (Half-Day)',
+        title: 'Educational Field Visit (Half-Day)',
         flow: [
-          { timeLabel: 'Tahap 1', activity: 'Pengarahan & Permainan Tradisional', detail: 'Ice breaking seru satu angkatan lewat permainan rakyat seperti egrang, bakiak panjang, atau gobak sodor.' },
-          { timeLabel: 'Tahap 2', activity: 'Bajak Sawah & Tanam Padi (Tandur)', detail: 'Turun nyeker ke lumpur sawah mengenakan caping untuk belajar membajak dan menanam bibit padi.' },
-          { timeLabel: 'Tahap 3', activity: 'Kreasi Janur, Batik & Gamelan', detail: 'Sesi praktik kerajinan janur, membatik canting, atau menabuh gamelan berkelompok di pendopo.' },
+          { timeLabel: 'Step 1', activity: 'Briefing & Traditional Folk Games', detail: 'Batch ice-breaking through classic outdoor games like bamboo stilts, team clogs, and gobak sodor.' },
+          { timeLabel: 'Step 2', activity: 'Rice Plowing & Planting (Tandur)', detail: 'Step barefoot into the muddy paddies wearing woven bamboo hats to plant rice seedlings.' },
+          { timeLabel: 'Step 3', activity: 'Janur Weaving, Batik & Gamelan', detail: 'Hands-on group sessions crafting janur, trying canting batik, or playing gamelan in the pavilion.' },
         ],
       },
       sehari_penuh: {
-        title: 'Program Edukasi & Outbound Sehari Penuh',
+        title: 'Full-Day Education & Outbound Program',
         flow: [
-          { timeLabel: 'Pagi', activity: 'Tracking Alam Merapi & Outbound', detail: 'Menyusuri jalur hijau dusun, menyeberangi Sungai Kuning, dan permainan kekompakan kelompok.' },
-          { timeLabel: 'Siang', activity: 'Bajak Sawah & Santap Siang Bersama', detail: 'Basah-basahan menanam padi lalu membersihkan diri dan makan siang masakan desa bersama teman.' },
-          { timeLabel: 'Sore', activity: 'Kreasi Janur, Gamelan & Pembuatan Tempe', detail: 'Duduk bersama di pendopo merangkai janur, belajar karawitan, dan mengenal pangan tradisional.' },
+          { timeLabel: 'Morning', activity: 'Merapi Nature Trek & Outbound', detail: 'Walk through lush village trails, cross the Kuning River, and complete team-building games.' },
+          { timeLabel: 'Midday', activity: 'Rice Field Experience & Group Lunch', detail: 'Plant rice together in the fields, wash up, and enjoy a traditional village lunch with classmates.' },
+          { timeLabel: 'Afternoon', activity: 'Janur Craft, Gamelan & Coffee MSME', detail: 'Gather in the pavilion to weave janur, practice gamelan, and learn about local food & coffee crafts.' },
         ],
       },
       live_in_2h1m: {
-        title: 'Program Live-In Angkatan Sekolah (2 Hari 1 Malam)',
+        title: 'School Batch Live-In Program (2 Days 1 Night)',
         flow: [
-          { timeLabel: 'Hari 1 Sore', activity: 'Pembagian Rumah Induk Semang & Kunjungan UMKM Kopi', detail: 'Dibagi ke kelompok kecil untuk menginap di rumah warga, lalu mengunjungi sentra UMKM Kopi Merapi (Ruang Produksi, Lab. Kopi, dan Display Kopi) melihat pengolahan kopi desa.' },
-          { timeLabel: 'Hari 1 Malam', activity: 'Kreasi Janur, Gamelan & Malam Keakraban di Pendopo', detail: 'Berkumpul satu angkatan di pendopo membuat kerajinan anyaman janur (belalang & zigzag), berlatih gamelan, serta menikmati hidangan hangat.' },
-          { timeLabel: 'Hari 2 Pagi', activity: 'Bantu Warga, Bajak Sawah, Outbound & Pamitan', detail: 'Bangun pagi membantu aktivitas ringan tuan rumah, turun ke sawah berlumpur menanam padi, main permainan tradisional, lalu berpamitan haru dengan induk semang.' },
+          { timeLabel: 'Day 1 Afternoon', activity: 'Host Family Placement & Coffee MSME Visit', detail: 'Split into small groups to stay in villager homes, meet your host parents, and visit the Merapi Coffee MSME (Production Room, Coffee Lab, and Display).' },
+          { timeLabel: 'Day 1 Evening', activity: 'Janur Crafting, Gamelan & Batch Gathering', detail: 'Gather as one batch at the pavilion to weave janur grasshoppers and zigzags, play gamelan, and enjoy warm village snacks.' },
+          { timeLabel: 'Day 2 Morning', activity: 'Chores With Hosts, Rice Planting & Farewell', detail: 'Wake up early to help host families, head into the muddy rice paddies to plant rice, play traditional games, and share a heartfelt farewell.' },
         ],
       },
     },
   },
   {
     id: 'studi_banding',
-    label: 'Instansi Studi Banding',
-    shortDesc: 'Pendalaman tata kelola desa wisata berkelanjutan dan pemberdayaan warga.',
+    label: 'Benchmarking',
+    shortDesc: 'In-depth look at sustainable community tourism governance and villager empowerment.',
     recommendedFocus:
-      'Dialog langsung bersama pengelola Dewi Peri mengenai kelembagaan, manajemen homestay warga, konservasi lingkungan, dan ekonomi sirkular desa.',
+      'Direct dialogue with Dewi Peri managers on institutional structure, community homestay operations, environmental conservation, and the village circular economy.',
     itineraries: {
       setengah_hari: {
-        title: 'Diskusi Tata Kelola & Observasi Lapangan',
+        title: 'Governance Discussion & Field Observation',
         flow: [
-          { timeLabel: 'Tahap 1', activity: 'Paparan Kelembagaan Desa Wisata', detail: 'Sesi pemaparan sejarah, struktur pengelola (Pokdarwis/Dewi Peri), dan prinsip pariwisata berkelanjutan.' },
-          { timeLabel: 'Tahap 2', activity: 'Tanya Jawab Manajemen Homestay & Paket', detail: 'Diskusi pembagian peran warga, standar pelayanan tamu, dan pelibatan UMKM dusun.' },
-          { timeLabel: 'Tahap 3', activity: 'Tinjau Lapangan Area Aktivitas & Homestay', detail: 'Melihat langsung kesiapan pendopo, homestay warga, dan titik-titik edukasi.' },
+          { timeLabel: 'Step 1', activity: 'Tourism Village Governance Briefing', detail: 'Presentation on village history, Pokdarwis/Dewi Peri management structure, and sustainable tourism principles.' },
+          { timeLabel: 'Step 2', activity: 'Homestay & Package Management Q&A', detail: 'Discussion on community benefit-sharing, hospitality standards, and local MSME involvement.' },
+          { timeLabel: 'Step 3', activity: 'Guided Tour of Facilities & Homestays', detail: 'Inspect village pavilions, resident homestays, and educational activity stations.' },
         ],
       },
       sehari_penuh: {
-        title: 'Studi Banding Komprehensif & Praktik Wisata',
+        title: 'Comprehensive Benchmarking & Field Immersion',
         flow: [
-          { timeLabel: 'Pagi', activity: 'Forum Diskusi Tata Kelola Berkelanjutan', detail: 'Bedah strategi pengembangan desa wisata berbasis masyarakat dan ketangguhan lereng Merapi.' },
-          { timeLabel: 'Siang', activity: 'Observasi Dapur Warga & Unit Usaha Desa', detail: 'Meninjau pengolahan kopi, kerajinan batik, serta rantai pasok kuliner lokal.' },
-          { timeLabel: 'Sore', activity: 'Pengalaman Singkat Budaya & Evaluasi', detail: 'Merasakan langsung layanan pemandu lokal saat sesi karawitan atau tracking desa.' },
+          { timeLabel: 'Morning', activity: 'Sustainable Governance Forum', detail: 'Deep dive into community-based tourism strategy and resilience on the slopes of Mount Merapi.' },
+          { timeLabel: 'Midday', activity: 'Village Kitchen & Local MSME Observation', detail: 'Observe coffee processing, batik workshops, and local culinary supply chains.' },
+          { timeLabel: 'Afternoon', activity: 'Short Cultural Immersion & Review', detail: 'Experience local guiding firsthand through a gamelan or village trekking session.' },
         ],
       },
       live_in_2h1m: {
-        title: 'Studi Banding Mendalam & Live-In (2H1M)',
+        title: 'Immersive Benchmarking & Live-In (2D1N)',
         flow: [
-          { timeLabel: 'Hari 1', activity: 'Forum Kelembagaan & Observasi Homestay', detail: 'Diskusi strategis bersama pengurus desa sekaligus merasakan langsung sistem pengelolaan homestay.' },
-          { timeLabel: 'Malam', activity: 'Dialog Komunitas Bersama Tokoh Warga', detail: 'Mendengar perspektif induk semang dan pelaku seni dalam menjaga keaslian budaya lokal.' },
-          { timeLabel: 'Hari 2', activity: 'Simulasi Alur Kunjungan Wisatawan', detail: 'Mengikuti langsung alur wisata alam dan pertanian dari sudut pandang tamu.' },
+          { timeLabel: 'Day 1', activity: 'Institutional Forum & Homestay Experience', detail: 'Strategic exchange with village leaders paired with staying directly inside community-managed homestays.' },
+          { timeLabel: 'Evening', activity: 'Community Dialogue With Residents', detail: 'Hear perspectives from homestay hosts and local artists on preserving cultural authenticity.' },
+          { timeLabel: 'Day 2', activity: 'Visitor Journey Walkthrough', detail: 'Experience nature and agricultural tourism activities directly from a guest’s point of view.' },
         ],
       },
     },
   },
   {
     id: 'komunitas',
-    label: 'Komunitas',
-    shortDesc: 'Kebersamaan akrab, eksplorasi alam, kopi desa, dan seni budaya.',
+    label: 'Communities',
+    shortDesc: 'Warm camaraderie, nature exploration, village coffee, and cultural workshops.',
     recommendedFocus:
-      'Menyatukan anggota komunitas lewat aktivitas luar ruang yang menyegarkan, sesi minum kopi bersama, dan pengalaman budaya yang berkesan.',
+      'Bringing community members closer through refreshing outdoor trails, shared village coffee sessions, and memorable cultural activities.',
     itineraries: {
       setengah_hari: {
-        title: 'Gathering Singkat Komunitas di Desa',
+        title: 'Short Community Gathering in the Village',
         flow: [
-          { timeLabel: 'Tahap 1', activity: 'Tracking Alam Lereng Merapi', detail: 'Jalan santai menyusuri jalur hijau, Sungai Kuning, dan spot alam pedesaan.' },
-          { timeLabel: 'Tahap 2', activity: 'Pengolahan & Seduh Kopi Merapi', detail: 'Belajar proses sangrai tradisional dan berkumpul santai menikmati kopi rakyat.' },
-          { timeLabel: 'Tahap 3', activity: 'Permainan Tradisional atau Membatik', detail: 'Aktivitas kelompok ringan yang memicu keakraban antaranggota.' },
+          { timeLabel: 'Step 1', activity: 'Mount Merapi Slope Nature Trek', detail: 'Leisurely walk through green village paths, Kuning River, and scenic rural spots.' },
+          { timeLabel: 'Step 2', activity: 'Merapi Coffee Processing & Tasting', detail: 'Watch traditional roasting and gather together over freshly brewed village coffee.' },
+          { timeLabel: 'Step 3', activity: 'Traditional Games or Batik Workshop', detail: 'Light collaborative activities designed to spark laughter and bonding.' },
         ],
       },
       sehari_penuh: {
-        title: 'Temu Komunitas Sehari Penuh',
+        title: 'Full-Day Community Meetup',
         flow: [
-          { timeLabel: 'Pagi', activity: 'Outbound & Permainan Rakyat di Alam Terbuka', detail: 'Membangun kekompakan lewat permainan tradisional di udara sejuk pegunungan.' },
-          { timeLabel: 'Siang', activity: 'Kuliner Tradisional & Diskusi Komunitas', detail: 'Penggunaan pendopo untuk sesi ramah tamah komunitas ditemani hidangan desa.' },
-          { timeLabel: 'Sore', activity: 'Workshop Gamelan & Kopi Merapi', detail: 'Menutup hari dengan harmoni karawitan Jawa dan cerita budaya lokal.' },
+          { timeLabel: 'Morning', activity: 'Outdoor Outbound & Folk Games', detail: 'Build teamwork through traditional games in cool highland air.' },
+          { timeLabel: 'Midday', activity: 'Traditional Lunch & Group Sharing', detail: 'Use the open-air pavilion for community discussions accompanied by home-cooked meals.' },
+          { timeLabel: 'Afternoon', activity: 'Gamelan & Merapi Coffee Session', detail: 'Wrap up the day with Javanese gamelan harmony and local cultural stories.' },
         ],
       },
       live_in_2h1m: {
-        title: 'Retreat & Live-In Komunitas (2H1M)',
+        title: 'Community Retreat & Live-In (2D1N)',
         flow: [
-          { timeLabel: 'Hari 1', activity: 'Penyambutan, Batik & Malam Keakraban', detail: 'Menghabiskan sore kreatif bersama warga dan berkumpul hangat di pendopo pada malam hari.' },
-          { timeLabel: 'Hari 2 Pagi', activity: 'Tracking Sunrise Pedesaan & Tanam Padi', detail: 'Menghirup udara pagi lereng Merapi dan beraktivitas di sawah bersama.' },
-          { timeLabel: 'Hari 2 Siang', activity: 'Kopi Merapi & Perpisahan Warga', detail: 'Sesi santai penutup sebelum bertukar salam dengan keluarga tuan rumah.' },
+          { timeLabel: 'Day 1', activity: 'Welcome, Batik & Evening Fellowship', detail: 'Spend a creative afternoon with villagers and gather warmly in the pavilion at night.' },
+          { timeLabel: 'Day 2 Morning', activity: 'Village Sunrise Walk & Rice Planting', detail: 'Breathe in crisp Merapi morning air and join farming activities together.' },
+          { timeLabel: 'Day 2 Midday', activity: 'Merapi Coffee & Resident Farewell', detail: 'Relaxed closing session before saying goodbye to your host families.' },
         ],
       },
     },
@@ -280,23 +280,23 @@ export const VISITOR_PROFILES: ProfilePreset[] = [
 
 export const LIVE_IN_PILLARS = [
   {
-    label: 'Tinggal Bersama Induk Semang',
+    label: 'Staying With Local Host Families (Induk Semang)',
     description:
-      'Pengunjung tidak menginap di hotel terpisah, melainkan tinggal di rumah-rumah warga yang telah ditata bersih dan nyaman. Anda dapat berinteraksi hangat secara langsung dengan keluarga tuan rumah.',
+      'Instead of staying in isolated hotels, visitors live in clean, welcoming homes owned by local residents—making space for genuine conversation and everyday connection with host families.',
   },
   {
-    label: 'Kuliner & Dapur Tradisional',
+    label: 'Home-Cooked Village Kitchens',
     description:
-      'Menikmati hidangan rumahan khas pedesaan Sleman—mulai dari sayur desa, tempe, hingga minuman hangat jahe atau kopi lokal yang disiapkan langsung oleh keluarga pemilik homestay.',
+      'Enjoy traditional Sleman rural meals—from fresh garden vegetables and handmade tempeh to warm ginger tea or local coffee—cooked directly by your homestay hosts.',
   },
   {
-    label: 'Kearifan Lokal Lereng Merapi',
+    label: 'Mount Merapi Local Wisdom',
     description:
-      'Belajar bagaimana masyarakat Dusun Pentingsari hidup berdampingan secara harmonis dengan alam Gunung Merapi melalui tata guna lahan, pelestarian sumber air, dan gotong royong.',
+      'Learn how the people of Pentingsari live in harmony with Mount Merapi through sustainable land care, spring conservation, and the spirit of mutual cooperation (gotong royong).',
   },
   {
-    label: 'Etika Pariwisata Berkelanjutan',
+    label: 'Sustainable Tourism Etiquette',
     description:
-      'Tamu diajak menghormati adat sopan santun setempat, menjaga kebersihan lingkungan tanpa sampah plastik berlebih, serta menghargai ritme keseharian warga desa.',
+      'Guests are encouraged to respect local customs, minimize single-use plastics, keep village pathways clean, and honor the peaceful daily rhythm of the community.',
   },
 ];

@@ -20,22 +20,22 @@ interface ItineraryAndGuideSectionProps {
 }
 
 const DURATIONS: { id: VisitDurationId; label: string }[] = [
-  { id: 'setengah_hari', label: 'Setengah Hari' },
-  { id: 'sehari_penuh', label: 'Sehari Penuh' },
-  { id: 'live_in_2h1m', label: 'Menginap 2H1M' },
+  { id: 'setengah_hari', label: 'Half Day' },
+  { id: 'sehari_penuh', label: 'Full Day' },
+  { id: 'live_in_2h1m', label: '2D1N Live-In' },
 ];
 
 const QUICK_STARTERS = [
-  'Apa saja keseruan yang dilakukan angkatan kelas 8 saat live-in di Pentingsari?',
-  'Bagaimana suasana tinggal di homestay warga bersama induk semang?',
-  'Aktivitas apa saja yang cocok untuk rombongan sekolah atau keluarga?',
-  'Bagaimana cara mengetahui harga paket terbaru dan memesan jadwal?',
+  'What highlights do Grade 8 students experience during live-in at Pentingsari?',
+  'What is it like staying in a villager homestay with a host family?',
+  'Which activities are best suited for school groups or families?',
+  'How can we check the latest package rates and book dates?',
 ];
 
 const INITIAL_GREETING: ChatMessage = {
   id: 'welcome',
   role: 'model',
-  text: 'Sugeng rawuh di Desa Wisata Pentingsari (Dewi Peri). Saya asisten pemandu wisata virtual Anda. Silakan tanyakan apa saja seputar aktivitas alam, seni budaya, kreasi janur, bajak sawah, pengalaman live-in di homestay warga, atau minta rekomendasi kegiatan sesuai profil rombongan Anda.',
+  text: 'Welcome (Sugeng rawuh) to Pentingsari Tourism Village (Dewi Peri). I am your official virtual tour guide assistant. Feel free to ask about nature activities, Javanese culture, janur weaving, rice planting, Merapi Coffee MSME, villager homestay live-ins, or request an itinerary recommendation tailored to your group.',
 };
 
 export function ItineraryAndGuideSection({
@@ -105,7 +105,7 @@ export function ItineraryAndGuideSection({
       if (!res.ok || !data.reply) {
         setErrorMsg(
           data.error ||
-            'Maaf, terjadi gangguan saat menghubungi pemandu virtual. Silakan coba lagi.'
+            'Sorry, there was an issue contacting the virtual guide. Please try again.'
         );
         return;
       }
@@ -120,7 +120,7 @@ export function ItineraryAndGuideSection({
       ]);
     } catch {
       setErrorMsg(
-        'Koneksi ke server pemandu virtual terputus. Mohon periksa jaringan Anda dan coba kembali.'
+        'Connection to the virtual guide server was lost. Please check your network and try again.'
       );
     } finally {
       setIsLoading(false);
@@ -142,12 +142,12 @@ export function ItineraryAndGuideSection({
     const durationLabel = DURATIONS.find((d) => d.id === durationId)?.label;
     const markedList =
       selectedActivities.length > 0
-        ? ` Saya juga menandai kegiatan berikut: ${selectedActivities
+        ? ` I have also bookmarked these activities: ${selectedActivities
             .map((a) => a.title)
             .join(', ')}.`
         : '';
 
-    const prompt = `Halo, saya berencana berkunjung sebagai profil ${activeProfile.label} dengan durasi ${durationLabel}.${markedList} Mohon bantu berikan rekomendasi alur kegiatan yang nyaman, tips persiapan, dan hal yang perlu diperhatikan di Desa Wisata Pentingsari.`;
+    const prompt = `Hello, I am planning a visit under the ${activeProfile.label} profile for a ${durationLabel} duration.${markedList} Could you suggest a comfortable activity flow, preparation tips, and important etiquette to keep in mind at Pentingsari Tourism Village?`;
     void sendMessageToGuide(prompt);
   };
 
@@ -161,16 +161,16 @@ export function ItineraryAndGuideSection({
       <div className="mx-auto max-w-[1200px] px-6 py-16 lg:py-20">
         <div className="max-w-2xl">
           <p className="text-xs font-medium tracking-wider text-[#8C4A27]">
-            04. Perencana & Asisten Pemandu Virtual
+            04. Visit Planner &amp; Virtual Tour Guide
           </p>
           <h2
             className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1C1917] sm:text-4xl"
             style={{ textWrap: 'balance' }}
           >
-            Sesuaikan Rencana Wisata & Tanya Pemandu Resmi.
+            Customize Your Visit Plan &amp; Ask Our Official Guide.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#44403C]">
-            Pilih profil rombongan dan durasi kunjungan Anda untuk melihat gambaran alur aktivitas, lalu konsultasikan langsung dengan asisten pemandu wisata virtual Dewi Peri.
+            Choose your visitor profile and trip duration to preview a sample activity flow, then consult directly with the official Dewi Peri virtual tour guide assistant.
           </p>
         </div>
 
@@ -179,17 +179,17 @@ export function ItineraryAndGuideSection({
           <div className="lg:col-span-5 space-y-6 rounded-lg border border-[#DDD6C7] bg-[#F7F4EE] p-6">
             <div>
               <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
-                Penyusun Rekomendasi Aktivitas
+                Activity Recommendation Builder
               </h3>
               <p className="mt-1 text-xs text-[#57534E]">
-                Rekomendasi disusun berdasarkan karakter tamu dan waktu tersedia.
+                Recommendations adapt to your group profile and available time.
               </p>
             </div>
 
             {/* Profile selector */}
             <div>
               <span className="block text-xs font-medium text-[#44403C]">
-                1. Pilih Profil Pengunjung
+                1. Select Visitor Profile
               </span>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {VISITOR_PROFILES.map((profile) => {
@@ -218,7 +218,7 @@ export function ItineraryAndGuideSection({
             {/* Duration selector */}
             <div>
               <span className="block text-xs font-medium text-[#44403C]">
-                2. Perkiraan Durasi Kunjungan
+                2. Estimated Visit Duration
               </span>
               <div className="mt-2 flex flex-wrap gap-2">
                 {DURATIONS.map((d) => {
@@ -244,7 +244,7 @@ export function ItineraryAndGuideSection({
             {/* Recommended flow output */}
             <div className="border-t border-[#DDD6C7] pt-5">
               <p className="text-xs font-medium text-[#8C4A27]">
-                Gambaran Alur: {activeItinerary.title}
+                Sample Flow: {activeItinerary.title}
               </p>
               <ol className="mt-3 space-y-3.5">
                 {activeItinerary.flow.map((step, index) => (
@@ -270,7 +270,7 @@ export function ItineraryAndGuideSection({
             {selectedActivities.length > 0 && (
               <div className="border-t border-[#DDD6C7] pt-4">
                 <p className="text-xs font-medium text-[#44403C]">
-                  Kegiatan Pilihan Anda ({selectedActivities.length}):
+                  Your Bookmarked Activities ({selectedActivities.length}):
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {selectedActivities.map((act) => (
@@ -282,7 +282,7 @@ export function ItineraryAndGuideSection({
                       <button
                         type="button"
                         onClick={() => onRemoveActivity(act.id)}
-                        aria-label={`Hapus ${act.title} dari rencana`}
+                        aria-label={`Remove ${act.title} from plan`}
                         className="text-[#57534E] hover:text-[#1C1917] p-1 cursor-pointer"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -299,7 +299,7 @@ export function ItineraryAndGuideSection({
               disabled={isLoading}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-[#F7F4EE] transition-colors duration-150 hover:bg-[#143325] disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
             >
-              <span>Konsultasikan Rencana Ini ke Pemandu</span>
+              <span>Consult Guide About This Plan</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -313,20 +313,20 @@ export function ItineraryAndGuideSection({
             <div className="flex items-center justify-between gap-4 border-b border-[#DDD6C7] bg-[#F7F4EE] px-6 py-4">
               <div>
                 <h3 className="font-serif text-lg font-semibold text-[#1C1917]">
-                  Asisten Pemandu Wisata Virtual Resmi (Dewi Peri)
+                  Official Virtual Tour Guide (Dewi Peri)
                 </h3>
                 <p className="text-xs text-[#57534E]">
-                  Informasi wisata alam, budaya, pertanian, edukasi &amp; live-in Pentingsari
+                  Information on nature, culture, agriculture, education &amp; Pentingsari live-in
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleResetChat}
-                title="Mulai percakapan baru"
+                title="Start a new conversation"
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#DDD6C7] bg-white px-3 py-1.5 text-xs font-medium text-[#44403C] transition-colors hover:bg-[#EFEAE0] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Ulangi</span>
+                <span>Reset</span>
               </button>
             </div>
 
@@ -343,7 +343,7 @@ export function ItineraryAndGuideSection({
                     className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                   >
                     <span className="mb-1 text-[11px] font-medium text-[#57534E]">
-                      {isUser ? 'Anda' : 'Pemandu Dewi Peri'}
+                      {isUser ? 'You' : 'Dewi Peri Guide'}
                     </span>
                     <div
                       className={`max-w-[88%] rounded-lg px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
@@ -361,10 +361,10 @@ export function ItineraryAndGuideSection({
               {isLoading && (
                 <div className="flex flex-col items-start">
                   <span className="mb-1 text-[11px] font-medium text-[#57534E]">
-                    Pemandu Dewi Peri
+                    Dewi Peri Guide
                   </span>
                   <div className="rounded-lg border border-[#E5DEC9] bg-[#F7F4EE] px-4 py-3 text-sm text-[#57534E]">
-                    Sedang menyusun informasi untuk Anda...
+                    Preparing information for you...
                   </div>
                 </div>
               )}
@@ -383,7 +383,7 @@ export function ItineraryAndGuideSection({
             <div className="border-t border-[#EAE3D5] bg-[#F7F4EE]/70 px-6 py-3">
               <p className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#57534E]">
                 <Sparkles className="h-3 w-3 text-[#8C4A27]" aria-hidden="true" />
-                <span>Pertanyaan yang sering diajukan:</span>
+                <span>Frequently asked questions:</span>
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_STARTERS.map((q) => (
@@ -409,7 +409,7 @@ export function ItineraryAndGuideSection({
               className="flex items-center gap-3 border-t border-[#DDD6C7] bg-white px-6 py-4"
             >
               <label htmlFor="guide-input" className="sr-only">
-                Tulis pertanyaan untuk pemandu wisata Pentingsari
+                Write a question for the Pentingsari tour guide
               </label>
               <input
                 ref={inputRef}
@@ -417,7 +417,7 @@ export function ItineraryAndGuideSection({
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Tanyakan aktivitas, homestay, atau minta saran kegiatan..."
+                placeholder="Ask about activities, homestays, or request recommendations..."
                 disabled={isLoading}
                 className="min-h-[44px] flex-1 rounded-md border border-[#C7BFA9] bg-[#FCFBF8] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#1B4332] focus:outline-none"
               />
@@ -426,13 +426,13 @@ export function ItineraryAndGuideSection({
                 disabled={isLoading || !inputValue.trim()}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#1B4332] px-4 py-2 text-sm font-medium text-[#F7F4EE] transition-colors hover:bg-[#143325] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
               >
-                <span>Kirim</span>
+                <span>Send</span>
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
 
             <div className="border-t border-[#EAE3D5] bg-[#F7F4EE] px-6 py-2.5 text-[11px] text-[#57534E]">
-              Untuk tarif paket terbaru, ketersediaan tanggal, dan pemesanan resmi, silakan konfirmasi melalui{' '}
+              For the latest package rates, date availability, and official bookings, please confirm via{' '}
               <a
                 href="https://desawisatapentingsari.com"
                 target="_blank"
@@ -441,7 +441,7 @@ export function ItineraryAndGuideSection({
               >
                 desawisatapentingsari.com
               </a>{' '}
-              atau kontak pengelola Desa Wisata Pentingsari.
+              or contact the Pentingsari Tourism Village management directly.
             </div>
           </div>
         </div>
